@@ -4,7 +4,7 @@ import os
 import re
 import dataset
 import string
-import Time
+from Time import Time
 
 
 class InterchangeableCharacters:
