@@ -83,7 +83,7 @@ class Database:
         self.add_date = add_date
         self.change_date = change_date
         self._add_date_in_name(change_date=self.change_date)
-        self.special_characters = SpecialCharacters([(".", "@"), ("-", "/")])
+        self.special_characters = SpecialCharacters([("_", "@"), ("-", "/")])
         self._count = self.count
         databases_dict[os.path.basename(self.db_name)] = DatabaseDict(database=self)
 
