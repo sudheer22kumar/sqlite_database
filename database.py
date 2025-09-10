@@ -4,7 +4,7 @@ import os
 import re
 import dataset
 import string
-import Time
+import time_utils as Time
 
 
 class InterchangeableCharacters:
@@ -270,6 +270,12 @@ class Database:
     def upsert(self, table_name, data, key, ensure=None):
         data, key = self._pre_update(data, key)
         self.database[table_name].upsert(data, key, ensure=ensure)
+
+    def upsert_many(self, table_name, rows, keys, ensure=None):
+        if not isinstance(rows, list):
+            rows = [rows]
+        for data in rows:
+            self.upsert(table_name, data, keys, ensure=ensure)
 
     def get(self, table_name):
         self._add_date_in_name(auto_connect=True)
