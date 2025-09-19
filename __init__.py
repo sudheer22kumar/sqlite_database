@@ -1,5 +1,3 @@
 from database import Database
 
-__ALL__ = [
-    Database
-]
+__ALL__ = [Database]

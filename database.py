@@ -1,9 +1,10 @@
+"""Databases will be named as "<name>--<date>.db"."""
 
-""" Databases will be named as "<name>--<date>.db". """
 import os
 import re
-import dataset
 import string
+
+import dataset
 import time_utils as Time
 
 
@@ -12,9 +13,7 @@ class InterchangeableCharacters:
         if len(characters) == 2 and (isinstance(characters, (list, set, tuple))):
             self.characters = set(characters)
         else:
-            raise TypeError(
-                f"{characters} must be a list (or tuple or set) of TWO special characters."
-            )
+            raise TypeError(f"{characters} must be a list (or tuple or set) of TWO special characters.")
 
     @staticmethod
     def _check_len(char_):
@@ -59,10 +58,7 @@ class DatabaseDict(dict):
     def __repr__(self):
         database = self.get("Database", None)
         self.__setitem__("Connected to", database.connected_to if database else None)
-        return (
-            "{" + f"\"Database\": {self.get('Database')}, "
-            f"\"Connected to\": {self.get('Connected to')}" + "}"
-        )
+        return "{" + f"\"Database\": {self.get('Database')}, " f"\"Connected to\": {self.get('Connected to')}" + "}"
 
 
 databases_dict = {}
@@ -178,9 +174,7 @@ class Database:
             self.connected_to = db_name
 
         if self.connected_to not in os.environ.get("Connected_DBs", ""):
-            os.environ[
-                "Connected_DBs"
-            ] = f"{self.connected_to};{os.environ.get('Connected_DBs', '')}"
+            os.environ["Connected_DBs"] = f"{self.connected_to};{os.environ.get('Connected_DBs', '')}"
 
     def _connections_mod(self):
         key_list = self._remove_date_in_name(db_name=self.connected_to, return_val="d")
@@ -248,9 +242,7 @@ class Database:
         self._add_date_in_name(auto_connect=True)
         if not isinstance(data, dict):
             data = dict(data)
-        self.database[table_name].insert(
-            self._replace_char_in_column_name(data), ensure=ensure
-        )
+        self.database[table_name].insert(self._replace_char_in_column_name(data), ensure=ensure)
         self._count_inc()
 
     def _pre_update(self, data, key):
@@ -321,9 +313,7 @@ def get_connected_dbs():
     return os.environ.get("Connected_DBs", "").split(";")
 
 
-def find_in_database(
-    database_name: str, column_name: dict, table_name: str = None
-) -> list[dict]:
+def find_in_database(database_name: str, column_name: dict, table_name: str = None) -> list[dict]:
     results = []
     with connect_to_database(database_name) as database:
         if table_name:
