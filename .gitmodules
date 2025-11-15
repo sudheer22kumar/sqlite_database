@@ -1,4 +1,4 @@
 [submodule "Time"]
 	path = Time
-	url = https://sudheer22kumar@dev.azure.com/sudheer22kumar/Time/_git/Time
+	url = https://github.com/sudheer22kumar/Time.git
     branch = master
